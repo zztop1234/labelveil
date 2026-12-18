@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LabelVeil — Filter AI-Generated Content</title>
+<meta name="description" content="Hides Google AI Overviews and posts platforms label as AI-generated. No guessing, no tracking.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--ink:#1b1b1b;--bg:#f6f3ec;--accent:#c2410c;--muted:#5c5648;--card:#fffdf8;--line:#e3dccb}
+*{box-sizing:border-box}body{font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);margin:0}
+main{max-width:760px;margin:0 auto;padding:56px 20px 72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+.brand img{width:40px;height:40px;border-radius:9px}
+h1{font-size:44px;line-height:1.12;margin:36px 0 14px}h1 .real{color:var(--accent)}
+.lede{font-size:20px;color:var(--muted);margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 10px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
+.btn.secondary{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.note{color:var(--muted);font-size:15px}
+h2{font-size:26px;margin:44px 0 10px}
+ul{padding-left:22px}li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:18px 0}
+.price{font-size:20px}.price b{color:var(--accent)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="icon.png" alt=""> LabelVeil</div>
+
+  <h1>Tired of not knowing what's <span class="real">real</span>?</h1>
+  <p class="lede">LabelVeil hides Google AI Overviews and posts platforms label as
+  AI-generated. No guessing, no tracking.</p>
+
+  <!-- TODO: replace # with store listing URLs once approved -->
+  <p class="cta">
+    <a class="btn" href="#" aria-disabled="true">Add to Chrome — free (coming soon)</a>
+    <a class="btn secondary" href="#" aria-disabled="true">Firefox (coming soon)</a>
+    <a class="btn secondary" href="#" aria-disabled="true">Edge (coming soon)</a>
+  </p>
+  <p class="note">Store listings are on the way. The code is already public:
+  <a href="https://github.com/zztop1234/labelveil">github.com/zztop1234/labelveil</a>.</p>
+
+  <h2>The problem</h2>
+  <p>Search results open with an AI answer you didn't ask for. Feeds fill with posts the
+  platform itself marked "AI-generated" — and shows you anyway. You can't tell what's real,
+  and "AI detector" tools that claim they can are guessing.</p>
+
+  <h2>How LabelVeil works</h2>
+  <p>LabelVeil doesn't try to detect AI. It acts only on signals that can be checked:</p>
+  <ul>
+    <li><b>Platform labels</b> — posts YouTube, Meta, TikTok and others mark as AI-generated get blurred or hidden</li>
+    <li><b>AI answer boxes</b> — Google AI Overviews (top, mid-page, and in "People also ask"), AI Mode, Bing and DuckDuckGo AI answers</li>
+    <li><b>Your list</b> — right-click any site to add it to your personal AI-content list</li>
+    <li><b>Your call</b> — every filtered item has a "Show" button, and "Not AI, always show this channel" for mistakes</li>
+    <li><b>Your scope</b> — run it everywhere, or only on sites you choose</li>
+  </ul>
+
+  <div class="card">
+    <h2 style="margin-top:0">Honest note</h2>
+    <p>LabelVeil relies on labels and metadata, so unlabeled AI content can still get
+    through. We'd rather tell you that up front than sell you a percentage we can't back up.
+    When something slips through, <a href="report/">report it</a> and the rules update for
+    everyone — usually within hours, no reinstall.</p>
+  </div>
+
+  <h2>Privacy</h2>
+  <p>Everything runs on your device. No account, no tracking, no data sales. The code is
+  open source (MIT) — read it, audit it, fork it. See the
+  <a href="privacy.html">privacy policy</a>.</p>
+
+  <h2>Pricing</h2>
+  <p class="price"><b>Free forever:</b> AI answer boxes, platform labels, your own site
+  list, blur or hide.</p>
+  <p class="price"><b>Pro — $39 once, or $24/year:</b> image Content Credentials (C2PA)
+  scanning, the shared community AI-farm list updated weekly, and funding for rule updates
+  as platforms change their pages. No subscription required, no upgrade pop-ups, ever.</p>
+
+  <h2>FAQ</h2>
+  <p><b>Does it block all AI content?</b> No — and be suspicious of anything that claims to.
+  LabelVeil filters what's labeled or listed as AI-generated. Unlabeled AI can slip through;
+  reporting it helps everyone.</p>
+  <p><b>Why not just detect AI?</b> Detection is unreliable and gets real people's work
+  flagged. Labels are facts. We filter facts.</p>
+  <p><b>What about videos that talk about AI?</b> Untouched. Exact platform labels only,
+  never keywords.</p>
+  <p><b>Does it work on my phone?</b> Yes, through Firefox for Android. Chrome and Safari
+  on phones don't allow extensions, so no tool like this can run there.</p>
+  <p><b>What data do you collect?</b> None. Settings stay in your browser. The extension
+  downloads a public rules file; Pro downloads a public domain list. Payments are handled
+  by Stripe.</p>
+
+  <footer>
+    LabelVeil · <a href="privacy.html">Privacy</a> · <a href="report/">Report a miss</a> ·
+    <a href="https://github.com/zztop1234/labelveil">Source (MIT)</a> ·
+    Contact: <a href="mailto:ashukair07@gmail.com">ashukair07@gmail.com</a>
+  </footer>
+</main>
+</body>
+</html>
