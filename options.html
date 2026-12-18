@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>LabelVeil settings</title><link rel="stylesheet" href="ui.css"></head>
+<body class="options">
+<main>
+  <header><img src="icons/icon48.png" alt=""><div><h1>LabelVeil</h1><span id="plan" class="pill">Free</span></div></header>
+
+  <section id="welcome" class="welcome" hidden>
+    <h2>You're set up</h2>
+    <p>LabelVeil is already filtering. Here's what it does and doesn't do, so there are no surprises:</p>
+    <ul>
+      <li><b>It catches</b> Google AI Overviews and AI Mode, plus posts that YouTube, Meta, TikTok and others label as AI-generated.</li>
+      <li><b>It doesn't guess.</b> AI content with no label can still get through. When you spot some, right-click the page and choose "add this site to my AI list".</li>
+      <li><b>If it hides something real</b>, click "Not AI, always show" on it and that channel won't be filtered again.</li>
+      <li>Everything runs on your device. No account, no tracking. The code is open source.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What to filter</h2>
+    <label class="row"><span><b>AI answer boxes</b><small>Google AI Overviews (top, mid-page and in "People also ask"), AI Mode, Bing and DuckDuckGo AI answers. Knowledge panels stay.</small></span><input type="checkbox" data-rule="aiOverviews"></label>
+    <label class="row"><span><b>Platform AI labels</b><small>Posts YouTube, Meta, TikTok and others mark as AI-generated. Exact labels only, never keywords, so videos that just talk about AI stay visible.</small></span><input type="checkbox" data-rule="platformLabels"></label>
+    <label class="row"><span><b>My blocked sites</b><small>Search results from the sites in your list below</small></span><input type="checkbox" data-rule="domainList"></label>
+    <label class="row"><span><b>Pasted AI text</b> <em>experimental</em><small>Text with giveaways like "As an AI language model"</small></span><input type="checkbox" data-rule="leakPhrases"></label>
+    <label class="row pro-only"><span><b>Image Content Credentials</b> <span class="pill pro">Pro</span><small>Images whose embedded C2PA/IPTC metadata says they're AI-generated</small></span><input type="checkbox" data-rule="contentCredentials"></label>
+    <label class="row pro-only"><span><b>Community AI-farm list</b> <span class="pill pro">Pro</span><small>A shared, regularly updated list of AI content-farm sites</small></span><input type="checkbox" data-rule="communityList"></label>
+  </section>
+
+  <section>
+    <h2>Where LabelVeil runs</h2>
+    <label class="row"><span><b>Everywhere</b>, except the sites listed under "Never filter on"</span><input type="radio" name="scope" value="all"></label>
+    <label class="row"><span><b>Only on sites I choose</b><small>Turn it on site by site from the toolbar button</small></span><input type="radio" name="scope" value="listed"></label>
+    <div id="onlyWrap"><h2>Only filter on</h2><textarea id="onlySites" rows="4" placeholder="youtube.com&#10;google.com"></textarea></div>
+  </section>
+
+  <section>
+    <h2>My blocked sites</h2>
+    <p class="hint">One per line. Or right-click any page and choose "LabelVeil: add this site to my AI list".</p>
+    <textarea id="userDomains" rows="5" placeholder="example-ai-farm.com"></textarea>
+    <h2>Never filter on</h2>
+    <textarea id="allowDomains" rows="4"></textarea>
+    <h2>Trusted channels and accounts</h2>
+    <p class="hint">Added when you click "Not AI, always show". Delete a line to filter that source again.</p>
+    <textarea id="trustedSources" rows="4" placeholder="youtube.com/@channelname"></textarea>
+    <button id="saveLists" class="primary">Save lists</button> <span id="saved" class="hint"></span>
+  </section>
+
+  <section class="upsell" id="upsell"><a id="pro"></a>
+    <h2>LabelVeil Pro (optional)</h2>
+    <p>Everything above marked Free stays free. Pro adds image Content Credentials scanning and the community AI-farm list, and funds rule updates. <b>Lifetime $39 one-time</b> or $24/year. No subscription required.</p>
+    <button id="upgrade">See Pro</button>
+  </section>
+</main>
+<script src="defaults.js"></script>
+<script src="options.js"></script>
+</body></html>

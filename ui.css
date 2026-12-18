@@ -1,0 +1,33 @@
+:root { --ink:#1b1b1b; --paper:#f6f3ec; --line:#ddd6c8; --accent:#c2410c; --muted:#6b665c; }
+* { box-sizing: border-box; }
+body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--paper); }
+.popup { width: 300px; padding: 14px; }
+.options main { max-width: 640px; margin: 32px auto; padding: 0 20px; }
+header { display:flex; gap:10px; align-items:center; margin-bottom:12px; }
+header img { width:36px; height:36px; }
+h1 { font-size:18px; margin:0; letter-spacing:-0.01em; }
+h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:22px 0 8px; }
+.pill { display:inline-block; font-size:11px; font-weight:700; padding:1px 8px; border-radius:999px; background:var(--line); }
+.pill.pro { background:var(--accent); color:#fff; }
+.row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); cursor:pointer; }
+.row.big { font-weight:700; font-size:15px; }
+.row small { display:block; color:var(--muted); font-size:12px; font-weight:400; }
+.row em { font-size:11px; color:var(--accent); font-style:normal; font-weight:700; }
+input[type=checkbox] { width:18px; height:18px; accent-color: var(--ink); flex:none; }
+select, textarea { font:inherit; border:1px solid var(--line); border-radius:8px; padding:6px 8px; background:#fff; width:100%; }
+.popup select { width:auto; }
+.count { margin:14px 0; color:var(--muted); }
+.count b { color:var(--ink); font-size:18px; }
+button.primary { font:inherit; font-weight:700; background:var(--ink); color:var(--paper); border:0; border-radius:999px; padding:9px 16px; cursor:pointer; }
+.popup button.primary { width:100%; }
+.link { display:block; text-align:center; margin-top:10px; color:var(--muted); }
+.lede { color:var(--muted); }
+.hint { color:var(--muted); font-size:12px; }
+.upsell { margin-top:28px; padding:16px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.pro-only input:disabled { opacity:.4; }
+.link.quiet { font-size:12px; opacity:.75; }
+.welcome { margin-top:8px; padding:16px; border-radius:12px; background:#fff; border:1px solid var(--line); }
+.welcome ul { padding-left:18px; margin:8px 0 0; }
+.welcome li { margin:6px 0; }
+input[type=radio] { width:18px; height:18px; accent-color: var(--ink); flex:none; }
+.upsell button { font:inherit; font-weight:600; background:#fff; border:1px solid var(--ink); border-radius:999px; padding:7px 14px; cursor:pointer; }

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css"></head>
+<body class="popup">
+  <header><img src="icons/icon48.png" alt=""><div><h1>LabelVeil</h1><span id="plan" class="pill">Free</span></div></header>
+  <label class="row big"><span>Filtering on</span><input type="checkbox" id="enabled"></label>
+  <label class="row"><span>Filter on <b id="host">this site</b></span><input type="checkbox" id="siteOn"></label>
+  <div class="row"><span>Style</span>
+    <select id="mode"><option value="blur">Blur, click to show</option><option value="hide">Hide completely</option></select>
+  </div>
+  <p class="count"><b id="count">0</b> items filtered so far</p>
+  <p class="hint">LabelVeil filters content that's <b>labeled</b> or <b>listed</b> as AI. Unlabeled AI can slip through.</p>
+  <a id="report" href="#" class="link">Something slipped through? Tell us</a>
+  <a href="options.html" target="_blank" class="link">All settings</a>
+  <a id="pro" href="#" class="link quiet">Pro: optional, one-time or yearly</a>
+  <script src="defaults.js"></script>
+  <script src="popup.js"></script>
+</body></html>
