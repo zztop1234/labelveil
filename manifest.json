@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "LabelVeil — Filter AI-Generated Content",
+  "name": "LabelVeil \u2014 Filter AI-Generated Content",
   "short_name": "LabelVeil",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Hides Google AI Overviews and posts platforms label as AI-generated. No guessing, no tracking.",
   "icons": {
     "16": "icons/icon16.png",
@@ -15,7 +15,8 @@
     "alarms"
   ],
   "host_permissions": [
-    "<all_urls>"
+    "<all_urls>",
+    "https://api.polar.sh/*"
   ],
   "background": {
     "service_worker": "background.js"

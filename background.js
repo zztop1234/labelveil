@@ -1,23 +1,12 @@
 // LabelVeil background service worker.
 // Chrome loads helpers here; Firefox lists them in manifest "scripts".
-if (typeof importScripts === "function") importScripts("defaults.js");
+if (typeof importScripts === "function") importScripts("defaults.js", "license.js");
 
 // ---- CONFIG ----
-const EXTPAY_ID = "labelveil";  // the extension ID you register at extensionpay.com
 const COMMUNITY_LIST_URL = "https://labelveil.app/ai-domains.json"; // Pro list you host
 const RULES_URL = "https://labelveil.app/rules.json"; // free rule updates for everyone (data only, no code)
+// Polar checkout/license config lives in license.js (LABELVEIL_POLAR).
 // -------------------------------------------------
-
-// Payments via ExtensionPay (Stripe). Drop ExtPay.js into lib/ — see LAUNCH.md.
-let extpay = null;
-try {
-  if (typeof ExtPay === "undefined" && typeof importScripts === "function") importScripts("lib/ExtPay.js");
-  if (typeof ExtPay === "function") {
-    extpay = ExtPay(EXTPAY_ID);
-    extpay.startBackground();
-    extpay.onPaid.addListener(() => activatePro());
-  }
-} catch (e) { /* ExtPay not installed yet: everything runs as Free */ }
 
 // When Pro first activates, turn its features on so buyers see what they paid for.
 // A one-time flag means a user who later toggles them off is respected.
@@ -35,13 +24,25 @@ async function activatePro() {
   refreshCommunityList();
 }
 
+async function setProFromLicense(license) {
+  const ev = LabelVeilLicense.evaluate(license, Date.now(), LABELVEIL_POLAR.offlineGraceDays);
+  if (ev.pro) await activatePro();
+  else await chrome.storage.local.set({ pro: false });
+  return ev;
+}
+
 async function refreshPro() {
-  if (!extpay) return;
-  try {
-    const user = await extpay.getUser();
-    if (user.paid) await activatePro();
-    else await chrome.storage.local.set({ pro: false });
-  } catch (e) { /* offline: keep last known status */ }
+  const { license } = await chrome.storage.local.get("license");
+  if (!license || !license.key) { await chrome.storage.local.set({ pro: false }); return; }
+  // Apply cached state first (offline grace), then revalidate if stale (>1 day)
+  // or never validated. Definitive revocation (404) turns Pro off at once.
+  await setProFromLicense(license);
+  if (Date.now() - (license.lastValidatedAt || 0) < 86400000) return;
+  const r = await LabelVeilLicense.validate(LABELVEIL_POLAR, license);
+  if (r.license && r.license !== license)
+    await chrome.storage.local.set({ license: r.license });
+  if (r.ok || r.kind === "invalid") await setProFromLicense(r.license);
+  // network failure: keep cached state; grace window in evaluate() bounds it.
 }
 
 async function refreshCommunityList() {
@@ -145,15 +146,48 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     return false;
   }
   if (msg.type === "upgrade") {
-    if (extpay) extpay.openPaymentPage();
-    // Payments not wired yet: fail gracefully to the options page Pro section
-    // instead of dead-ending on extensionpay.com's homepage.
+    const plan = msg.plan === "annual" ? "annual" : "lifetime";
+    if (LabelVeilLicense.checkoutConfigured(LABELVEIL_POLAR, plan))
+      chrome.tabs.create({ url: plan === "annual"
+        ? LABELVEIL_POLAR.checkoutAnnualUrl : LABELVEIL_POLAR.checkoutLifetimeUrl });
     else chrome.tabs.create({ url: chrome.runtime.getURL("options.html#pro") });
     return false;
   }
   if (msg.type === "manageSubscription") {
-    if (extpay) extpay.openPaymentPage();
+    if (!/^REPLACE_/.test(LABELVEIL_POLAR.customerPortalUrl))
+      chrome.tabs.create({ url: LABELVEIL_POLAR.customerPortalUrl });
+    else chrome.tabs.create({ url: chrome.runtime.getURL("options.html#pro") });
     return false;
+  }
+  if (msg.type === "activateLicense") {
+    LabelVeilLicense.activate(LABELVEIL_POLAR, msg.key).then(async r => {
+      if (r.ok) {
+        await chrome.storage.local.set({ license: r.license });
+        await setProFromLicense(r.license);
+        refreshCommunityList();
+        reply({ ok: true });
+      } else reply({ ok: false, kind: r.kind, message: r.message });
+    });
+    return true;
+  }
+  if (msg.type === "deactivateLicense") {
+    chrome.storage.local.get("license").then(async ({ license }) => {
+      const r = await LabelVeilLicense.deactivate(LABELVEIL_POLAR, license);
+      if (r.ok) await chrome.storage.local.set({ license: null, pro: false });
+      reply(r.ok ? { ok: true } : { ok: false, kind: r.kind, message: r.message });
+    });
+    return true;
+  }
+  if (msg.type === "licenseStatus") {
+    chrome.storage.local.get(["license", "pro"]).then(({ license, pro }) => {
+      const ev = LabelVeilLicense.evaluate(license, Date.now(), LABELVEIL_POLAR.offlineGraceDays);
+      reply({ pro: !!pro, status: ev.status, graceUntil: ev.graceUntil || null,
+        hasKey: !!(license && license.key),
+        expiresAt: license ? license.expiresAt : null,
+        checkoutReady: LabelVeilLicense.checkoutConfigured(LABELVEIL_POLAR, "lifetime"),
+        portalReady: !/^REPLACE_/.test(LABELVEIL_POLAR.customerPortalUrl) });
+    });
+    return true;
   }
   if (msg.type === "refreshPro") { refreshPro().then(() => reply(true)); return true; }
 });
