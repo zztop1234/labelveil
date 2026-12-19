@@ -49,9 +49,14 @@ async function refreshCommunityList() {
   if (!pro) return;
   try {
     const res = await fetch(COMMUNITY_LIST_URL, { cache: "no-cache" });
+    if (!res.ok) return; // keep cached list on HTTP errors
     const data = await res.json();
     if (Array.isArray(data.domains)) {
-      await chrome.storage.local.set({ communityDomains: data.domains.map(String).slice(0, 50000) });
+      // Sanitize: bare lowercase hostnames only, deduped, size-capped.
+      const clean = [...new Set(data.domains.map(d => String(d).trim().toLowerCase().replace(/^www\./, ""))
+        .filter(d => /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(d)))].slice(0, 50000);
+      await chrome.storage.local.set({ communityDomains: clean,
+        communityListUpdated: typeof data.updated === "string" ? data.updated : null });
     }
   } catch (e) { /* keep the cached list */ }
 }
