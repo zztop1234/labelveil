@@ -2,13 +2,12 @@
 // Public-client endpoints only: NO secret/access token ever ships in the extension.
 // Docs: https://polar.sh/docs/features/benefits/validate-license-keys
 var LABELVEIL_POLAR = {
-  // ===== FILL AFTER POLAR ACCOUNT CREATION (see ACCOUNT-SETUP.md) =====
-  organizationId: "REPLACE_WITH_POLAR_ORGANIZATION_ID", // Polar Settings > Identifiers
-  benefitId: "REPLACE_WITH_POLAR_LICENSE_BENEFIT_ID",   // License Keys benefit ID
-  checkoutLifetimeUrl: "REPLACE_WITH_POLAR_CHECKOUT_LINK_LIFETIME_39",
-  checkoutAnnualUrl: "REPLACE_WITH_POLAR_CHECKOUT_LINK_ANNUAL_24",
-  customerPortalUrl: "REPLACE_WITH_POLAR_CUSTOMER_PORTAL_URL",
-  // =====================================================================
+  // Polar values wired Dec 18, 2026 (org slug: labelveil).
+  organizationId: "915d28c6-fff8-47ed-8705-9b6c76f27ab9", // Polar Settings > Identifiers
+  benefitId: "50849210-167e-4e92-8265-5b62cd0aecb2",   // License Keys benefit ID
+  checkoutLifetimeUrl: "https://buy.polar.sh/polar_cl_WcOKFCGrC966TASFcvvPz9RKnJ3SicbFZHOLp06PNZ6",
+  checkoutAnnualUrl: "https://buy.polar.sh/polar_cl_6KHT3MlXiLJURYWLjwMot8LgMUgRw2eJspcj73tzAf5",
+  customerPortalUrl: "https://polar.sh/labelveil/portal",
   apiBase: "https://api.polar.sh/v1/customer-portal/license-keys",
   offlineGraceDays: 30,
   maxDevices: 3
