@@ -77,7 +77,27 @@ a{color:var(--accent)}
   list, blur or hide.</p>
   <p class="price"><b>Pro — $39 once, or $24/year:</b> image Content Credentials (C2PA)
   scanning, the shared community AI-farm list updated weekly, and funding for rule updates
-  as platforms change their pages. No subscription required, no upgrade pop-ups, ever.</p>
+  as platforms change their pages. No subscription required, no upgrade pop-ups, ever.
+  Prices plus tax where applicable, shown at checkout. One license covers 3 devices,
+  with 30-day no-questions refunds.</p>
+
+  <div class="card" id="waitlist">
+    <h2 style="margin-top:0">Get launch updates</h2>
+    <p>Store listings and Pro checkout are on the way. Join the waitlist and we'll email
+    you once at launch (then only occasional rule/list updates). No tracking pixels,
+    unsubscribe anytime.</p>
+    <!-- TODO after Buttondown account creation: replace action URL username
+         REPLACE_WITH_BUTTONDOWN_USERNAME with the real Buttondown username. -->
+    <form action="https://buttondown.com/api/emails/embed-subscribe/REPLACE_WITH_BUTTONDOWN_USERNAME"
+          method="post" target="_blank"
+          onsubmit="if(this.action.includes('REPLACE_')){alert('Waitlist opens shortly — please check back.');return false;}">
+      <label>Email <input type="email" name="email" required placeholder="you@example.com"
+        style="padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"></label>
+      <button type="submit" class="btn" style="border:0;cursor:pointer">Join the waitlist</button>
+    </form>
+    <p class="note">We never sell or share your email. See the
+    <a href="privacy.html">privacy policy</a>.</p>
+  </div>
 
   <h2>FAQ</h2>
   <p><b>Does it block all AI content?</b> No — and be suspicious of anything that claims to.
@@ -89,12 +109,19 @@ a{color:var(--accent)}
   never keywords.</p>
   <p><b>Does it work on my phone?</b> Yes, through Firefox for Android. Chrome and Safari
   on phones don't allow extensions, so no tool like this can run there.</p>
+  <p><b>What does "lifetime" mean?</b> The life of the LabelVeil product — as long as we
+  offer and support LabelVeil. No subscription required, and if we ever discontinue it,
+  your license keeps working on the final version.</p>
+  <p><b>What if Pro isn't for me?</b> Email us within 30 days of purchase for a full
+  refund, no questions asked. See the <a href="refunds.html">refund policy</a>.</p>
+  <p><b>How many devices?</b> One Pro license covers 3 devices. You can deactivate a
+  device yourself in the customer portal to move your license.</p>
   <p><b>What data do you collect?</b> None. Settings stay in your browser. The extension
-  downloads a public rules file; Pro downloads a public domain list. Payments are handled
-  by Stripe.</p>
+  downloads a public rules file; Pro downloads a public domain list. Payments and license keys are handled by Polar, our merchant of record.</p>
 
   <footer>
-    LabelVeil · <a href="privacy.html">Privacy</a> · <a href="report/">Report a miss</a> ·
+    LabelVeil · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
+    <a href="refunds.html">Refunds</a> · <a href="report/">Report a miss</a> ·
     <a href="https://github.com/zztop1234/labelveil">Source (MIT)</a> ·
     Contact: <a href="mailto:ashukair07@gmail.com">ashukair07@gmail.com</a>
   </footer>
