@@ -46,10 +46,27 @@
 
   <section class="upsell" id="upsell"><a id="pro"></a>
     <h2>LabelVeil Pro (optional)</h2>
-    <p>Everything above marked Free stays free. Pro adds image Content Credentials scanning and the community AI-farm list, and funds rule updates. <b>Lifetime $39 one-time</b> or $24/year. No subscription required.</p>
-    <button id="upgrade">See Pro</button>
+    <p>Everything above marked Free stays free, no account needed. Pro adds image Content Credentials scanning and the community AI-farm list, and funds rule updates.</p>
+    <p><b>Lifetime $39 one-time</b> (life of the product) or <b>$24/year</b>. Prices plus tax where applicable, shown at checkout. 30-day no-questions refunds. One license covers 3 devices.</p>
+    <p id="proStatus" class="hint" role="status"></p>
+    <p>
+      <button id="buyLifetime" class="primary">Get Pro — $39 lifetime</button>
+      <button id="buyAnnual">Get Pro — $24/year</button>
+    </p>
+    <p class="hint">Already bought Pro? Paste the license key from your purchase email:</p>
+    <p>
+      <input id="licenseKey" type="text" placeholder="LABELVEIL-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" size="34">
+      <button id="activate">Activate Pro</button>
+    </p>
+    <p id="licenseMsg" class="hint" role="status"></p>
+    <p class="hint">
+      <a href="#" id="manageSub">Manage subscription / restore purchase</a> ·
+      <a href="#" id="deactivate" hidden>Deactivate this device</a>
+    </p>
+    <p class="hint">Payments and license keys are handled by Polar, our merchant of record. LabelVeil never sees your card details.</p>
   </section>
 </main>
 <script src="defaults.js"></script>
+<script src="license.js"></script>
 <script src="options.js"></script>
 </body></html>

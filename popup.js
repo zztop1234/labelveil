@@ -34,7 +34,7 @@ $("siteOn").onchange = e => {
   }
   save();
 };
-$("pro").onclick = e => { e.preventDefault(); chrome.runtime.sendMessage({ type: "upgrade" }); };
+$("pro").onclick = e => { e.preventDefault(); chrome.tabs.create({ url: chrome.runtime.getURL("options.html#pro") }); };
 $("report").onclick = e => {
   e.preventDefault();
   chrome.tabs.create({ url: REPORT_URL + "?site=" + encodeURIComponent(host) });

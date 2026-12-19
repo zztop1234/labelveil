@@ -17,7 +17,6 @@ async function render() {
   pro = !!r.pro;
   $("plan").textContent = pro ? "Pro" : "Free";
   $("plan").classList.toggle("pro", pro);
-  $("upsell").hidden = pro;
   document.querySelectorAll("[data-rule]").forEach(cb => {
     const locked = cb.closest(".pro-only") && !pro;
     cb.checked = !!settings.rules[cb.dataset.rule] && !locked;
@@ -40,6 +39,39 @@ $("saveLists").onclick = async () => {
   $("saved").textContent = "Saved.";
   setTimeout(() => ($("saved").textContent = ""), 1500);
 };
-$("upgrade").onclick = () => chrome.runtime.sendMessage({ type: "upgrade" });
-chrome.storage.onChanged.addListener(ch => { if (ch.pro || ch.settings) render(); });
-render();
+const fmtDate = t => t ? new Date(t).toLocaleDateString() : "";
+async function renderLicense() {
+  const st = await chrome.runtime.sendMessage({ type: "licenseStatus" }).catch(() => null);
+  if (!st) return;
+  $("deactivate").hidden = !st.hasKey;
+  $("proStatus").textContent = st.pro
+    ? (st.status === "grace"
+        ? "Pro is active (offline grace until " + fmtDate(st.graceUntil) + ")."
+        : "Pro is active on this device." + (st.expiresAt ? " Renews/expires " + fmtDate(st.expiresAt) + "." : ""))
+    : st.hasKey
+      ? "Pro is not active (" + st.status + "). Re-activate below or manage your subscription."
+      : st.checkoutReady ? "" : "Pro checkout opens at launch — join the waitlist at labelveil.app.";
+}
+$("buyLifetime").onclick = () => chrome.runtime.sendMessage({ type: "upgrade", plan: "lifetime" });
+$("buyAnnual").onclick = () => chrome.runtime.sendMessage({ type: "upgrade", plan: "annual" });
+$("manageSub").onclick = e => { e.preventDefault(); chrome.runtime.sendMessage({ type: "manageSubscription" }); };
+$("activate").onclick = async () => {
+  $("licenseMsg").textContent = "Activating…";
+  const r = await chrome.runtime.sendMessage({ type: "activateLicense", key: $("licenseKey").value });
+  $("licenseMsg").textContent = r && r.ok
+    ? "Pro activated. Enjoy!" : (r && r.message) || "Activation failed. Please try again.";
+  if (r && r.ok) $("licenseKey").value = "";
+  render(); renderLicense();
+};
+$("licenseKey").addEventListener("paste", () =>
+  setTimeout(() => { if ($("licenseKey").value.trim()) $("activate").click(); }, 50));
+$("deactivate").onclick = async e => {
+  e.preventDefault();
+  const r = await chrome.runtime.sendMessage({ type: "deactivateLicense" });
+  $("licenseMsg").textContent = r && r.ok
+    ? "This device is deactivated; the slot is free for another device."
+    : (r && r.message) || "Deactivation failed. Please try again.";
+  render(); renderLicense();
+};
+chrome.storage.onChanged.addListener(ch => { if (ch.pro || ch.settings) { render(); renderLicense(); } });
+render(); renderLicense();
